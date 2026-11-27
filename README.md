@@ -1,164 +1,136 @@
-## English version
+# Tatar Keyboard — Arabic Script (татар язуы, عرب يازوئ)
 
-# Tatar-Arabic (تاتار عرب يازوئ) Keyboard Layout
+A Tatar keyboard layout in the Arabic (İske imlâ-style) script, provided in two
+formats:
 
-This keyboard layout is for typing Tatar in the Arabic script (the "عرب يازوئ" style). The file defines three rows of keys with additional characters on several levels.
+1. **HeliBoard XML** — the original mobile layout for
+   [HeliBoard](https://github.com/Helium314/HeliBoard) / Unexpected Keyboard
+   (Android).
+2. **XKB symbols** — a converted layout for GNU/Linux (X11), plus the XML
+   snippet required to register it in the XKB rules database.
 
-### Specifications
+## Files
 
-- **Name:** Tatar-arabic (تاتار عرب يازوئ)
-- **Script:** Arabic (`script="arabic"`)
-- **Numpad script:** Persian digits (`numpad_script="persian"`)
-- **Format:** XML, UTF-8 encoding
-- **Structure:** 3 rows with 11 keys each
+| File | Format | Platform | Purpose |
+|------|--------|----------|---------|
+| `tatar-arabic.xml` | HeliBoard keyboard XML | Android (HeliBoard / Unexpected Keyboard) | Mobile on-screen keyboard |
+| `tt_arabic` | XKB symbols file | GNU/Linux (X11 / XKB) | The actual system layout |
+| `tt_arabic.evdev.xml.snippet` | XKB rules XML fragment | GNU/Linux (X11 / XKB) | Registers the layout in `evdev.xml` so it appears in desktop settings |
+| `README.md` | — | — | This file |
 
-### Key levels
+## Layout description
 
-Each key has up to five levels, defined by the attributes `key0` to `key4`. The purposes below are presumed:
+The base layer follows the standard Arabic-script QWERTY positions
+(`ض ص ث ق ف غ ع ه خ ح ج` / `ش س ي ب ل ا ت ن م ك ط` / `ذ ء ؤ ر ى ة و ز ظ د`),
+extended with Tatar-specific letters and diacritics.
 
-- `key0`: main character
-- `key1`: character with Shift, or a diacritic
-- `key2`: Arabic-Persian digits (۰–۹) and some separate letters
-- `key3`: punctuation and symbols (`!`, `@`, `#`, `$`, etc.)
-- `key4`: additional symbols and system actions
+In HeliBoard, each key supports up to four sub-labels:
 
-### Service keys
+- `key0` — main letter (tap)
+- `key1` — swipe up-left
+- `key2` — swipe up (Persian / Extended Arabic-Indic digits: `۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ۰`)
+- `key3` / `key4` — swipe down / additional characters
 
-- `loc esc` (top left corner): switches locale and acts as Esc.
-- `loc tab` (second row): switches locale and acts as Tab.
-- `backspace` and `delete` (last key of the third row): Backspace on the main level and Delete on the `key2` level.
+Notable Tatar characters included:
 
-### Features
+- `ڭ` (ng), `پ` (p), `چ` (ch), `گ` (g), `ژ` (zh), `ۋ` (w), `ئ`, `ە`, `إ`, `أ`, `آ`
+- Arabic diacritics (harakat): `َ ً ُ ٌ ِ ٍ ّ ْ ٰ ٓ ۟ ۥ ٖ`
+- Arabic punctuation: `؛ ، ؟`, tatweel `ـ`, and ZWNJ (`U+200C`)
 
-- The main level uses standard Arabic letters, including those for Tatar: `ڭ` (ңг), `ۋ` (в), `ۥ` (ү), `ژ` (ж), `گ` (г), `چ` (ч), `پ` (п), `ە` (ә), and `ۇ`-like variants via `ۥ`.
-- Harakat (`ً`, `ٌ`, `ُ`, `ِ`, `ّ`, `ْ`) are placed on levels `key1` to `key3` and are inserted separately from the letter.
-- The `ن` key on the `key2` level outputs a sequence of ZWNJ (`U+200C`) and ZWJ (`U+200D`) with a diacritic, which is needed for correct letter joining.
-- The Arabic question mark `؟` (`U+061F`) is on the `ظ` key (`key3` level), and the Arabic comma `،` (`U+060C`) is on the `ن` key.
+## Installation — Android (HeliBoard)
 
-### Installation
+1. Copy `tatar-arabic.xml` to the phone, e.g.
+   `Internal storage/Android/data/dev.patrickgold.heliboard/files/keyboards/`.
+2. In HeliBoard: **Settings → Keyboard → Load from file / Custom layouts**.
+3. Select the file. The layout appears as
+   *Tatar-arabic (تاتار عرب يازوئ)* with Arabic script and Persian numerals on
+   the numeric row / numpad.
 
-1. Save the file with the `.xml` extension and UTF-8 encoding.
-2. Import it into an application that supports custom layouts in this format.
-3. Select the layout in your keyboard settings.
+## Installation — GNU/Linux (X11)
 
-The steps depend on the application, so check your system's documentation for details.
+### 1. Copy the symbols file
 
-### License
+```bash
+sudo cp tt_arabic /usr/share/X11/xkb/symbols/tt_arabic
+```
 
-Specify the license under which the layout is distributed.
+### 2. Register the layout (XML)
 
-### Authors and contributions
+Edit `/usr/share/X11/xkb/rules/evdev.xml` and insert the contents of
+`tt_arabic.evdev.xml.snippet` as a new `<layout>` entry inside
+`<layoutList>` (before its closing tag):
 
-Specify the authors and how corrections should be submitted.
+```xml
+<layout>
+  <configItem>
+    <name>Tatar (Arabic)</name>
+    <shortDescription>tt</shortDescription>
+    <description>Tatar (Arabic script)</description>
+    <languageList>
+      <iso639Id>tat</iso639Id>
+    </languageList>
+  </configItem>
+  <variantList>
+    <variant>
+      <configItem>
+        <name>basic</name>
+        <description>Tatar (Arabic script)</description>
+      </configItem>
+    </variant>
+  </variantList>
+</layout>
+```
 
----
+Optionally append `tt_arabic  basic: Tatar (Arabic script)` to
+`/usr/share/X11/xkb/rules/evdev.lst`.
 
-## Татарча version
+### 3. Activate
 
-# Татар-гарәп клавиатурасы (تاتار عرب يازوئ)
+```bash
+setxkbmap tt_arabic            # after registration in evdev.xml
+# or, quick test without editing the rules:
+setxkbmap -symbols "pc+tt_arabic(basic)"
+```
 
-Бу клавиатура раскладкасы татар телен гарәп язуында (туҗым «عرب يازوئ») язу өчен ясалган. Файлда берничә дәрәҗәдә өстәмә символлары булган өч рәт клавиша тасвирлана.
+To verify the file compiles before installing:
 
-### Үзенчәлекләр
+```bash
+xkbcomp -I/usr/share/X11/xkb /usr/share/X11/xkb/symbols/tt_arabic
+```
 
-- **Исем:** Tatar-arabic (تاتار عرب يازوئ)
-- **Язу:** гарәп (`script="arabic"`)
-- **Санлы блок:** фарсы саннары (`numpad_script="persian"`)
-- **Формат:** XML, UTF-8 кодировкасы
-- **Төзелеш:** 3 рәт, һәр рәттә 11 клавиша
+### GNOME / KDE
 
-### Клавиша дәрәҗәләре
+After registration, the layout appears in **Settings → Keyboard → Input
+Sources** (GNOME) or **System Settings → Input Devices → Keyboard → Layouts**
+(KDE) as *Tatar (Arabic script)*.
 
-Һәр клавишта `key0`–`key4` атрибутлары белән бирелгән биш дәрәҗәгәчә бар. Түбәндәге максатлар фаразланган:
+## Key mapping (XKB version)
 
-- `key0`: төп символ
-- `key1`: Shift белән символ яки диакритика
-- `key2`: гарәп-фарсы саннары (۰–۹) һәм аерым хәрефләр
-- `key3`: тыныш билгеләре һәм символлар (`!`, `@`, `#`, `$` һ.б.)
-- `key4`: өстәмә символлар һәм хезмәт гамәлләре
+| Level | Modifier | Content |
+|-------|----------|---------|
+| Level 1 | — | Base letter (same position as standard Arabic layout) |
+| Level 2 | `Shift` | Persian digits on the top row; harakat / extra letters elsewhere |
+| Level 3 | `AltGr` | Tatar extra letters (`ڭ پ چ گ ژ ۋ ئ ە`), `إ أ آ`, diacritics, `؛` |
+| Level 4 | `AltGr+Shift` | Punctuation (`! @ # $ % ^ & * ( ) < [ ] { } : " ' , . / ~ \` ، ؟`) |
 
-### Хезмәт клавишлары
+Notes:
 
-- `loc esc` (сул өске почмак): локальне алыштыра һәм Esc булып эшли.
-- `loc tab` (икенче рәт): локальне алыштыра һәм Tab булып эшли.
-- `backspace` һәм `delete` (өченче рәтнең соңгы клавишы): төп дәрәҗәдә Backspace, `key2` дәрәҗәсендә Delete.
+- `loc esc` and `loc tab` from the HeliBoard XML are mobile navigation keys
+  with no XKB equivalent and are omitted.
+- `÷` and `×` (swipe-down on `ه` and `خ`) are omitted from the XKB version;
+  they remain available via the numeric keypad.
+- The digit row uses **Persian** digits (`۰–۹`), matching the original file's
+  `numpad_script="persian"` setting. ASCII digits are available by switching to
+  any Latin layout.
 
-### Үзенчәлекләр
+## Character reference (Level 1 base letters)
 
-- Төп дәрәҗәдә стандарт гарәп хәрефләре кулланыла, шул исәптән татар хәрефләре: `ڭ` (ңг), `ۋ` (в), `ۥ` (ү), `ژ` (ж), `گ` (г), `چ` (ч), `پ` (п), `ە` (ә), `ۇ`-га охшаш вариантлар `ۥ` аша.
-- Огласовкалар (`ً`, `ٌ`, `ُ`, `ِ`, `ّ`, `ْ`) `key1`–`key3` дәрәҗәләренә чыгарылган һәм хәрефтән аерым өстәлә.
-- `key2` дәрәҗәсендәге `ن` клавишы хәрефләрнең дөрес тоташуы өчен диакритикалы ZWNJ (`U+200C`) һәм ZWJ (`U+200D`) символларының эзлеклелеген бирә.
-- Гарәп сорау билгесе `؟` (`U+061F`) `ظ` клавишында (`key3` дәрәҗәсендә), гарәп өтерҗе `،` (`U+060C`) `ن` клавишында урнашкан.
+```
+q ض   w ص   e ث   r ق   t ف   y غ   u ع   i ه   o خ   p ح   [ ج
+a ش   s س   d ي   f ب   g ل   h ا   j ت   k ن   l م   ; ك   ' ط
+z ذ   x ء   c ؤ   v ر   b ى   n ة   m و   , ز   . ظ   / د
+```
 
-### Ўрнатү
+## License
 
-1. Файлны `.xml` киңәйтмәсе һәм UTF-8 кодировкасы белән саклагыз.
-2. Аны бу форматтагы төзелешле раскладкаларны яклаучы кушымтага импорт итегез.
-3. Клавиатура көйләүләрендә раскладканы сайлагыз.
-
-Адымнар кушымтага бәйле, шуңа күрә төгәл күрсәтмәне система документациясеннән карагыз.
-
-### Лицензия
-
-Раскладканың таратыла торган лицензиясен күрсәтегез.
-
-### Авторлар һәм өлеш кертү
-
-Авторларны һәм төзәтмәләр җибәрү тәртибен күрсәтегез.
-
-
-
-# Татарско-арабская клавиатура (تاتار عرب يازوئ)
-
-Раскладка клавиатуры для набора текста на татарском языке с использованием арабской письменности (туҗым «عرب يازوئ»). Файл описывает три ряда клавиш с дополнительными символами на нескольких уровнях.
-
-## Характеристики
-
-- **Название:** Tatar-arabic (تاتار عرب يازوئ)
-- **Письменность:** арабская (`script="arabic"`)
-- **Цифровой блок:** персидские цифры (`numpad_script="persian"`)
-- **Формат:** XML, кодировка UTF-8
-- **Структура:** 3 ряда по 11 клавиш
-
-## Структура раскладки
-
-### Уровни клавиш
-
-Каждая клавиша содержит до пяти уровней, которые задаются атрибутами `key0`–`key4`:
-
-| Атрибут | Назначение (предположительно) |
-|---------|-------------------------------|
-| `key0`  | Основной символ |
-| `key1`  | Символ с Shift или диакритика |
-| `key2`  | Арабско-персидские цифры (۰–۹) и отдельные буквы |
-| `key3`  | Знаки препинания и символы (`!`, `@`, `#`, `$` и др.) |
-| `key4`  | Дополнительные символы и служебные действия |
-
-### Служебные клавиши
-
-- `loc esc` (верхний левый угол) — переключение локали и клавиша Esc.
-- `loc tab` (второй ряд) — переключение локали и клавиша Tab.
-- `backspace` и `delete` (последняя клавиша третьего ряда) — Backspace на основном уровне и Delete на уровне `key2`.
-
-### Особенности
-
-- В основном уровне используются стандартные арабские буквы, включая татарские: `ڭ` (ңг), `ۋ` (в), `ۥ` (ү), `ژ` (ж), `گ` (г), `چ` (ч), `پ` (п), `ە` (ә), `ۇ`-подобные варианты через `ۥ`.
-- Огласовки (`ً`, `ٌ`, `ُ`, `ِ`, `ّ`, `ْ`) вынесены на уровни `key1`–`key3` и вставляются отдельно от буквы.
-- Клавиша `ن` на уровне `key2` выдаёт последовательность из символов ZWNJ (`U+200C`) и ZWJ (`U+200D`) с диакритикой, что нужно для корректного соединения букв.
-- Символ `؟` (арабский знак вопроса, `U+061F`) находится на клавише `ظ` (уровень `key3`), а `،` (арабская запятая, `U+060C`) — на клавише `ن`.
-
-## Установка
-
-1. Сохраните файл с расширением `.xml` и кодировкой UTF-8.
-2. Импортируйте его в приложение, которое поддерживает пользовательские раскладки в этом формате.
-3. Выберите раскладку в настройках клавиатуры.
-
-Инструкция зависит от приложения, поэтому уточните её в документации вашей системы.
-
-## Лицензия
-
-Укажите лицензию, под которой распространяется раскладка.
-
-## Авторы и вклад
-
-Укажите авторов и порядок отправки исправлений.
+AGPL3
