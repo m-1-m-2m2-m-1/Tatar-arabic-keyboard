@@ -1,3 +1,113 @@
+## English version
+
+# Tatar-Arabic (تاتار عرب يازوئ) Keyboard Layout
+
+This keyboard layout is for typing Tatar in the Arabic script (the "عرب يازوئ" style). The file defines three rows of keys with additional characters on several levels.
+
+### Specifications
+
+- **Name:** Tatar-arabic (تاتار عرب يازوئ)
+- **Script:** Arabic (`script="arabic"`)
+- **Numpad script:** Persian digits (`numpad_script="persian"`)
+- **Format:** XML, UTF-8 encoding
+- **Structure:** 3 rows with 11 keys each
+
+### Key levels
+
+Each key has up to five levels, defined by the attributes `key0` to `key4`. The purposes below are presumed:
+
+- `key0`: main character
+- `key1`: character with Shift, or a diacritic
+- `key2`: Arabic-Persian digits (۰–۹) and some separate letters
+- `key3`: punctuation and symbols (`!`, `@`, `#`, `$`, etc.)
+- `key4`: additional symbols and system actions
+
+### Service keys
+
+- `loc esc` (top left corner): switches locale and acts as Esc.
+- `loc tab` (second row): switches locale and acts as Tab.
+- `backspace` and `delete` (last key of the third row): Backspace on the main level and Delete on the `key2` level.
+
+### Features
+
+- The main level uses standard Arabic letters, including those for Tatar: `ڭ` (ңг), `ۋ` (в), `ۥ` (ү), `ژ` (ж), `گ` (г), `چ` (ч), `پ` (п), `ە` (ә), and `ۇ`-like variants via `ۥ`.
+- Harakat (`ً`, `ٌ`, `ُ`, `ِ`, `ّ`, `ْ`) are placed on levels `key1` to `key3` and are inserted separately from the letter.
+- The `ن` key on the `key2` level outputs a sequence of ZWNJ (`U+200C`) and ZWJ (`U+200D`) with a diacritic, which is needed for correct letter joining.
+- The Arabic question mark `؟` (`U+061F`) is on the `ظ` key (`key3` level), and the Arabic comma `،` (`U+060C`) is on the `ن` key.
+
+### Installation
+
+1. Save the file with the `.xml` extension and UTF-8 encoding.
+2. Import it into an application that supports custom layouts in this format.
+3. Select the layout in your keyboard settings.
+
+The steps depend on the application, so check your system's documentation for details.
+
+### License
+
+Specify the license under which the layout is distributed.
+
+### Authors and contributions
+
+Specify the authors and how corrections should be submitted.
+
+---
+
+## Татарча version
+
+# Татар-гарәп клавиатурасы (تاتار عرب يازوئ)
+
+Бу клавиатура раскладкасы татар телен гарәп язуында (туҗым «عرب يازوئ») язу өчен ясалган. Файлда берничә дәрәҗәдә өстәмә символлары булган өч рәт клавиша тасвирлана.
+
+### Үзенчәлекләр
+
+- **Исем:** Tatar-arabic (تاتار عرب يازوئ)
+- **Язу:** гарәп (`script="arabic"`)
+- **Санлы блок:** фарсы саннары (`numpad_script="persian"`)
+- **Формат:** XML, UTF-8 кодировкасы
+- **Төзелеш:** 3 рәт, һәр рәттә 11 клавиша
+
+### Клавиша дәрәҗәләре
+
+Һәр клавишта `key0`–`key4` атрибутлары белән бирелгән биш дәрәҗәгәчә бар. Түбәндәге максатлар фаразланган:
+
+- `key0`: төп символ
+- `key1`: Shift белән символ яки диакритика
+- `key2`: гарәп-фарсы саннары (۰–۹) һәм аерым хәрефләр
+- `key3`: тыныш билгеләре һәм символлар (`!`, `@`, `#`, `$` һ.б.)
+- `key4`: өстәмә символлар һәм хезмәт гамәлләре
+
+### Хезмәт клавишлары
+
+- `loc esc` (сул өске почмак): локальне алыштыра һәм Esc булып эшли.
+- `loc tab` (икенче рәт): локальне алыштыра һәм Tab булып эшли.
+- `backspace` һәм `delete` (өченче рәтнең соңгы клавишы): төп дәрәҗәдә Backspace, `key2` дәрәҗәсендә Delete.
+
+### Үзенчәлекләр
+
+- Төп дәрәҗәдә стандарт гарәп хәрефләре кулланыла, шул исәптән татар хәрефләре: `ڭ` (ңг), `ۋ` (в), `ۥ` (ү), `ژ` (ж), `گ` (г), `چ` (ч), `پ` (п), `ە` (ә), `ۇ`-га охшаш вариантлар `ۥ` аша.
+- Огласовкалар (`ً`, `ٌ`, `ُ`, `ِ`, `ّ`, `ْ`) `key1`–`key3` дәрәҗәләренә чыгарылган һәм хәрефтән аерым өстәлә.
+- `key2` дәрәҗәсендәге `ن` клавишы хәрефләрнең дөрес тоташуы өчен диакритикалы ZWNJ (`U+200C`) һәм ZWJ (`U+200D`) символларының эзлеклелеген бирә.
+- Гарәп сорау билгесе `؟` (`U+061F`) `ظ` клавишында (`key3` дәрәҗәсендә), гарәп өтерҗе `،` (`U+060C`) `ن` клавишында урнашкан.
+
+### Ўрнатү
+
+1. Файлны `.xml` киңәйтмәсе һәм UTF-8 кодировкасы белән саклагыз.
+2. Аны бу форматтагы төзелешле раскладкаларны яклаучы кушымтага импорт итегез.
+3. Клавиатура көйләүләрендә раскладканы сайлагыз.
+
+Адымнар кушымтага бәйле, шуңа күрә төгәл күрсәтмәне система документациясеннән карагыз.
+
+### Лицензия
+
+Раскладканың таратыла торган лицензиясен күрсәтегез.
+
+### Авторлар һәм өлеш кертү
+
+Авторларны һәм төзәтмәләр җибәрү тәртибен күрсәтегез.
+
+
+
 # Татарско-арабская клавиатура (تاتار عرب يازوئ)
 
 Раскладка клавиатуры для набора текста на татарском языке с использованием арабской письменности (туҗым «عرب يازوئ»). Файл описывает три ряда клавиш с дополнительными символами на нескольких уровнях.
