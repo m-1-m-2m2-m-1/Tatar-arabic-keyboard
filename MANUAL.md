@@ -1,8 +1,8 @@
 # Manual: Tatar Keyboard Layout (Arabic Script, XKB)
 
-> **Татарча искәрмә:** бу кулланма `tt_arab` (3.6 версиясе) разметкасы белән ничек язарга икәнен аңлата.
+> **Татарча искәрмә:** бу кулланма `tt_arabic` (3.6 версиясе) разметкасы белән ничек язарга икәнен аңлата.
 
-How to type Tatar in Arabic script with the `tt_arab` layout on GNU/Linux. See [README.md](README.md) for installation and the full key tables.
+How to type Tatar in Arabic script with the `tt_arabic` layout on GNU/Linux. See [README.md](README.md) for installation and the full key tables.
 
 ## 1. The four levels
 
