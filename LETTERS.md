@@ -1,7 +1,7 @@
-# LETTERS — Tatar (Arabic) v3.4
+# LETTERS — Tatar (Arabic) v3.6
 
-All letters present in the **Tatar (Arabic) v3.4** layout.  
-Bu файлда **Tatar (Arabic) v3.4** төзелешендәге барлык хәрефләр күрсәтелгән.
+All letters present in the **Tatar (Arabic) v3.6** layout.  
+Bu файлда **Tatar (Arabic) v3.6** төзелешендәге барлык хәрефләр күрсәтелгән.
 
 ## Access levels
 
@@ -12,11 +12,9 @@ Bu файлда **Tatar (Arabic) v3.4** төзелешендәге барлык 
 | L3 | `AltGr` | `AltGr + key` |
 | L4 | `AltGr + Shift` | `AltGr + Shift + key` |
 
----
+## Base Arabic letters (L1) / Төп гарәп хәрефләре (L1)
 
-## Base Arabic letters / Төп гарәп хәрефләре
-
-| Symbol | Code | English | Tatar | Key in v3.4 |
+| Symbol | Code | English | Tatar | Key |
 |---|---|---|---|---|
 | **ض** | `U+0636` | ḌĀD — emphatic “d” | дад | `Q` |
 | **ص** | `U+0635` | ṢĀD — emphatic “s” | сад | `W` |
@@ -51,41 +49,32 @@ Bu файлда **Tatar (Arabic) v3.4** төзелешендәге барлык 
 | **ظ** | `U+0638` | ẒĀʾ — emphatic “z” | за | `.` |
 | **د** | `U+062F` | DĀL — “d” | дәл | `/` |
 
----
+## Hamza and alef forms on Shift / Хәмзә һәм әлиф формалары (Shift)
 
-## Hamza and alef forms / Хәмзә һәм әлиф формалары
-
-| Symbol | Code | English | Tatar | Key in v3.4 |
+| Symbol | Code | English | Tatar | Key |
 |---|---|---|---|---|
-| **إ** | `U+0625` | ALEF WITH HAMZA BELOW | әлиф хәмзә астында | `AltGr + U` |
-| **أ** | `U+0623` | ALEF WITH HAMZA ABOVE | әлиф хәмзә өстендә | `AltGr + H` |
-| **آ** | `U+0622` | ALEF WITH MADDA | әлиф мәддә | `Shift + H` |
-| **ئ** | `U+0626` | YĀʾ WITH HAMZA | йә хәмзә | `AltGr + B` |
-
-> **ء** `U+0621`, **ؤ** `U+0624` are already listed in the base table.  
-> **ء** `U+0621`, **ؤ** `U+0624` төп таблицада күрсәтелгән.
-
----
+| **إ** | `U+0625` | ALEF WITH HAMZA BELOW | әлиф хәмзә астында | `Shift + U` |
+| **أ** | `U+0623` | ALEF WITH HAMZA ABOVE | әлиф хәмзә өстендә | `Shift + H` |
+| **ئ** | `U+0626` | YĀʾ WITH HAMZA | йә хәмзә | `Shift + B` |
+| **آ** | `U+0622` | ALEF WITH MADDA | әлиф мәддә | `AltGr + H` |
 
 ## Tatar and Persian letters / Татар һәм фарсы хәрефләре
 
-| Symbol | Code | English | Tatar | Key in v3.4 |
+| Symbol | Code | English | Tatar | Key |
 |---|---|---|---|---|
-| **ڭ** | `U+06AD` | NG — velar nasal | ң | `AltGr + I` |
-| **چ** | `U+0686` | TCHEH — “ch” | ч | `AltGr + [` |
-| **پ** | `U+067E` | PEH — “p” | п | `AltGr + F` |
-| **گ** | `U+06AF` | GAF — “g” | г | `AltGr + ;` |
-| **ۋ** | `U+06CB` | VE — Tatar “w/ü” | вәү / ү | `AltGr + C` |
-| **ە** | `U+06D5` | AE — Tatar “ä/e” | ә | `AltGr + N` |
-| **ژ** | `U+0698` | ZHEH — “zh” | ж | `AltGr + ,` |
-
----
+| **ڭ** | `U+06AD` | NG — velar nasal | ң | `Shift + I` |
+| **چ** | `U+0686` | TCHEH — “ch” | ч | `Shift + [` |
+| **پ** | `U+067E` | PEH — “p” | п | `Shift + F` |
+| **گ** | `U+06AF` | GAF — “g” | г | `Shift + ;` |
+| **ۋ** | `U+06CB` | VE — Tatar “w/ü” | вәү / ү | `Shift + C` |
+| **ە** | `U+06D5` | AE — Tatar “ä/e” | ә | `Shift + N` |
+| **ژ** | `U+0698` | ZHEH — “zh” | ж | `Shift + ,` |
 
 ## Notes / Искәрмәләр
 
-- **Letters** are standalone characters. They are typed directly, unlike harakat, which are typed after a consonant.  
-  **Хәрефләр** — мөстәкыйль билгеләр. Алар турыдан-туры языла; хәрәкәтләр исә тартыктан соң языла.
-- In v3.4 there is **one occurrence** of each listed letter. Duplicates of `U+0640`, `U+064E`, `U+0623` were removed.  
-  v3.4 төзелешендә һәр хәреф **бер тапкыр** очрый. `U+0640`, `U+064E`, `U+0623` кабатланулары бетерелгән.
-- `U+0640` (TATWEEL) is not a letter and is not listed here.  
-  `U+0640` (ТАТВИЛ) хәреф түгел, шуңа күрә бу таблицага кертелмәгән.
+- In v3.6 each letter appears **once**; no intra-key or inter-key duplicates of letters remain.  
+  v3.6-да һәр хәреф **бер тапкыр** очрый; хәрефләрнең кабатлануы юк.
+- `U+0640` (TATWEEL) is not a letter; it is listed in `SYMBOLS.md`.  
+  `U+0640` (ТАТВИЛ) хәреф түгел; ул `SYMBOLS.md`-да күрсәтелгән.
+- Most letters are on L1; hamza-alef forms and Tatar/Persian letters are on L2 (`Shift`), except **آ** `U+0622` on L3 (`AltGr + H`).  
+  Хәрефләрнең күбесе L1-дә; хәмзә-әлиф формалары һәм татар/фарсы хәрефләре L2-дә (`Shift`), **آ** `U+0622` исә L3-тә (`AltGr + H`).
