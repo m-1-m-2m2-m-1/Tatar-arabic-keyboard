@@ -66,7 +66,7 @@ xkb_symbols "basic" {
 
     // ---------------- Row 3 ----------------
     key <AB01> { [ U0630, U0651, VoidSymbol, VoidSymbol ] };   // ذ     shadda
-    key <AB02> { [ U0621, U+0652, VoidSymbol, VoidSymbol ] };   // ء     sukun
+    key <AB02> { [ U0621, U0652, VoidSymbol, VoidSymbol ] };   // ء     sukun
     key <AB03> { [ U0624, braceleft, U06CB, VoidSymbol ] };    // ؤ  {  ۋ
     key <AB04> { [ U0631, braceright, VoidSymbol, VoidSymbol ] }; // ر  }
     key <AB05> { [ U0649, U060A, U0626, U061E ] };             // ى  ؊  ئ  ؞
