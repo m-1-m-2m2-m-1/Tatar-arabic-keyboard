@@ -44,7 +44,7 @@ xkb_symbols "basic" {
     // ---------------- Row 1 ----------------
     key <AD01> { [ U0636, U064E, VoidSymbol, VoidSymbol ] };   // ض  fatha
     key <AD02> { [ U0635, U064B, VoidSymbol, VoidSymbol ] };   // ص  fathatan
-    key <AD03> { [ U062B, U0657, VoidSymbol, VoidSymbol ] };   // ث  damma (comma-shaped)
+    key <AD03> { [ U062B, U0619, U0657, U0619 ] };   // ث  damma (comma-shaped)
     key <AD04> { [ U0642, U064C, U066B, U066C ] };             // ق  dammatan  ٫  ٬
     key <AD05> { [ U0641, percent, U0603, U0604 ] };           // ف  %  ؃  ؄
     key <AD06> { [ U063A, U0601, U060D, U060F ] };             // غ  ؁  ؍  ؏
