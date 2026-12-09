@@ -1,135 +1,121 @@
-# Tatar Keyboard — Arabic Script (татар язуы, عرب يازوئ)
+# Tatar Keyboard Layout, Arabic Script (XKB)
 
-A Tatar keyboard layout in the Arabic (İske imlâ-style) script, provided in two
-formats:
+> **Татарча искәрмә:** бу — татар теленең гарәп язуы өчен GNU/Linux (XKB) клавиатура разметкасы. Төп хәрефләр гадәти гарәп разметкасындагы (Arabic 101) урыннарда тора.
 
-1. **HeliBoard XML** — the original mobile layout for
-   [HeliBoard](https://github.com/Helium314/HeliBoard) / Unexpected Keyboard
-   (Android).
-2. **XKB symbols** — a converted layout for GNU/Linux (X11), plus the XML
-   snippet required to register it in the XKB rules database.
+An XKB layout (`tt_arab`, version 3.6) for typing Tatar in Arabic script on GNU/Linux. It follows the standard Arabic layout (Arabic 101), so the base letters sit where an Arabic typist expects them.
 
-## Files
+## Features
 
-| File | Format | Platform | Purpose |
-|------|--------|----------|---------|
-| `tatar-arabic.xml` | HeliBoard keyboard XML | Android (HeliBoard / Unexpected Keyboard) | Mobile on-screen keyboard |
-| `tt_arabic` | XKB symbols file | GNU/Linux (X11 / XKB) | The actual system layout |
-| `tt_arabic.evdev.xml.snippet` | XKB rules XML fragment | GNU/Linux (X11 / XKB) | Registers the layout in `evdev.xml` so it appears in desktop settings |
-| `README.md` | — | — | This file |
+- Persian digits `۰۱۲۳۴۵۶۷۸۹` on the number row.
+- Tatar letters `ڭ` `ۋ` `ە` and small waw `ۥ`.
+- Persian letters `پ` `چ` `گ` `ژ`.
+- Harakat, madda, dagger alef and subscript alef.
+- Arabic punctuation `، ؛ ؟` and the Arabic percent sign `٪`.
+- ZWNJ on its own key.
+- Ligatures `ﷺ ﷻ ﷽` on the number row (AltGr+Shift) and an invisible hairspace on the `` ` `` key.
 
-## Layout description
+> **Татарча искәрмә:** татар хәрефләре (`ڭ ۋ ە ۥ`), фарсы хәрефләре (`پ چ گ ژ`), хәрәкәләр, мәдд, өстәге һәм астагы алиф бар. ZWNJ аерым төймәдә.
 
-The base layer follows the standard Arabic-script QWERTY positions
-(`ض ص ث ق ف غ ع ه خ ح ج` / `ش س ي ب ل ا ت ن م ك ط` / `ذ ء ؤ ر ى ة و ز ظ د`),
-extended with Tatar-specific letters and diacritics.
+## Levels
 
-In HeliBoard, each key supports up to four sub-labels:
+| Level | How to type | Content |
+|---|---|---|
+| 1 | key | base letter (Persian digits on the number row) |
+| 2 | Shift | Tatar and Persian letters, harakat, Arabic signs (on the number row: symbols `! @ # $ %`) |
+| 3 | AltGr | symbols, brackets, Latin digits, `,` `.` |
+| 4 | AltGr + Shift | extra punctuation, ligatures on the number row |
 
-- `key0` — main letter (tap)
-- `key1` — swipe up-left
-- `key2` — swipe up (Persian / Extended Arabic-Indic digits: `۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ۰`)
-- `key3` / `key4` — swipe down / additional characters
+> **Татарча искәрмә:** Shift — татар/фарсы хәрефләре һәм хәрәкәләр; AltGr — символлар һәм латин саннары. Сан рәтендә Shift гарәп разметкасындагыча символлар бирә.
 
-Notable Tatar characters included:
+## Tatar and Persian letters (Shift)
 
-- `ڭ` (ng), `پ` (p), `چ` (ch), `گ` (g), `ژ` (zh), `ۋ` (w), `ئ`, `ە`, `إ`, `أ`, `آ`
-- Arabic diacritics (harakat): `َ ً ُ ٌ ِ ٍ ّ ْ ٰ ٓ ۟ ۥ ٖ`
-- Arabic punctuation: `؛ ، ؟`, tatweel `ـ`, and ZWNJ (`U+200C`)
+| Letter | Key |
+|---|---|
+| ڭ | Shift + ه |
+| ۋ | Shift + ؤ |
+| ە | Shift + ة |
+| ۥ | Shift + و |
+| پ | Shift + ب |
+| چ | Shift + ج |
+| گ | Shift + ك |
+| ژ | Shift + ز |
+| أ | Shift + ا |
+| إ | Shift + ع |
+| ئ | Shift + ى |
 
-## Installation — Android (HeliBoard)
+> **Татарча искәрмә:** барлык өстәмә хәрефләр Shift белән җыела, нигез хәрефнең үзе янындагы төймәдә.
 
-1. Copy `tatar-arabic.xml` to the phone, e.g.
-   `Internal storage/Android/data/dev.patrickgold.heliboard/files/keyboards/`.
-2. In HeliBoard: **Settings → Keyboard → Load from file / Custom layouts**.
-3. Select the file. The layout appears as
-   *Tatar-arabic (تاتار عرب يازوئ)* with Arabic script and Persian numerals on
-   the numeric row / numpad.
+## Diacritics
 
-## Installation — GNU/Linux (X11)
+| Mark | Key |
+|---|---|
+| ◌َ fatha | Shift + ض |
+| ◌ً fathatan | Shift + ص |
+| ◌ؙ small damma (U+0619) | Shift + ث, also AltGr + Shift + ث |
+| ◌ٗ inverted damma (U+0657) | AltGr + ث |
+| ◌ٌ dammatan | Shift + ق |
+| ◌ِ kasra | Shift + ش |
+| ◌ٍ kasratan | Shift + س |
+| ◌ّ shadda | Shift + ذ |
+| ◌ْ sukun (U+0652) | Shift + ء |
+| ◌۟ round sukun (U+06DF) | Shift + خ |
+| ◌ٓ madda | Shift + ط |
+| ◌ٰ dagger alef | Shift + ت |
+| ◌ٖ subscript alef | AltGr + Shift + ا |
 
-### 1. Copy the symbols file
+> **Татарча искәрмә:** ث төймәсендә кечкенә дамма (U+0619, Shift) һәм әйләндерелгән дамма (U+0657, AltGr) бар. Гади сукун (U+0652) ء төймәсендә, түгәрәк сукун (U+06DF) خ төймәсендә.
 
-```bash
-sudo cp tt_arabic /usr/share/X11/xkb/symbols/tt_arabic
-```
+## Punctuation
 
-### 2. Register the layout (XML)
+| Sign | Key |
+|---|---|
+| `.` | AltGr + ز, Shift + د |
+| `,` | AltGr + و |
+| `،` | Shift + م |
+| `؛` | Shift + ح |
+| `؟` | Shift + ظ |
+| `/` | AltGr + م |
+| `ـ` (tatweel) | AltGr + ت |
+| ZWNJ | Shift + ن |
 
-Edit `/usr/share/X11/xkb/rules/evdev.xml` and insert the contents of
-`tt_arabic.evdev.xml.snippet` as a new `<layout>` entry inside
-`<layoutList>` (before its closing tag):
+> **Татарча искәрмә:** нокта ике төймәдә (AltGr+ز һәм Shift+د), гарәп өтере — Shift+م.
 
-```xml
-<layout>
-  <configItem>
-    <name>Tatar (Arabic)</name>
-    <shortDescription>tt</shortDescription>
-    <description>Tatar (Arabic script)</description>
-    <languageList>
-      <iso639Id>tat</iso639Id>
-    </languageList>
-  </configItem>
-  <variantList>
-    <variant>
-      <configItem>
-        <name>basic</name>
-        <description>Tatar (Arabic script)</description>
-      </configItem>
-    </variant>
-  </variantList>
-</layout>
-```
-
-Optionally append `tt_arabic  basic: Tatar (Arabic script)` to
-`/usr/share/X11/xkb/rules/evdev.lst`.
-
-### 3. Activate
+## Installation (X11)
 
 ```bash
-setxkbmap tt_arabic            # after registration in evdev.xml
-# or, quick test without editing the rules:
-setxkbmap -symbols "pc+tt_arabic(basic)"
+mkdir -p ~/.config/xkb/symbols
+cp tt_arab ~/.config/xkb/symbols/
+setxkbmap -I$HOME/.config/xkb -layout tt_arab -print | xkbcomp -I$HOME/.config/xkb - $DISPLAY
 ```
 
-To verify the file compiles before installing:
+To check the layout without applying it:
 
 ```bash
-xkbcomp -I/usr/share/X11/xkb /usr/share/X11/xkb/symbols/tt_arabic
+setxkbmap -I$HOME/.config/xkb -layout tt_arab -print
 ```
 
-### GNOME / KDE
+To switch between layouts, add a second one, for example:
 
-After registration, the layout appears in **Settings → Keyboard → Input
-Sources** (GNOME) or **System Settings → Input Devices → Keyboard → Layouts**
-(KDE) as *Tatar (Arabic script)*.
-
-## Key mapping (XKB version)
-
-| Level | Modifier | Content |
-|-------|----------|---------|
-| Level 1 | — | Base letter (same position as standard Arabic layout) |
-| Level 2 | `Shift` | Persian digits on the top row; harakat / extra letters elsewhere |
-| Level 3 | `AltGr` | Tatar extra letters (`ڭ پ چ گ ژ ۋ ئ ە`), `إ أ آ`, diacritics, `؛` |
-| Level 4 | `AltGr+Shift` | Punctuation (`! @ # $ % ^ & * ( ) < [ ] { } : " ' , . / ~ \` ، ؟`) |
-
-Notes:
-
-- `loc esc` and `loc tab` from the HeliBoard XML are mobile navigation keys
-  with no XKB equivalent and are omitted.
-- `÷` and `×` (swipe-down on `ه` and `خ`) are omitted from the XKB version;
-  they remain available via the numeric keypad.
-- The digit row uses **Persian** digits (`۰–۹`), matching the original file's
-  `numpad_script="persian"` setting. ASCII digits are available by switching to
-  any Latin layout.
-
-## Character reference (Level 1 base letters)
-
+```bash
+setxkbmap -layout "us,tt_arab" -option grp:alt_shift_toggle
 ```
-q ض   w ص   e ث   r ق   t ف   y غ   u ع   i ه   o خ   p ح   [ ج
-a ش   s س   d ي   f ب   g ل   h ا   j ت   k ن   l م   ; ك   ' ط
-z ذ   x ء   c ؤ   v ر   b ى   n ة   m و   , ز   . ظ   / د
-```
+
+On Wayland (GNOME, KDE) the layout must also be registered in `evdev.xml` or in your desktop's input settings.
+
+> **Татарча искәрмә:** Wayland өчен (GNOME, KDE) разметканы `evdev.xml` яки өстәл көйләүләрендә өстәмә теркәргә кирәк.
+
+## Known notes
+
+- Small damma `U+0619` is on two levels of `ث` (Shift and AltGr+Shift). One of them is probably a duplicate.
+- `أ` is on Shift + ا only; the `خ` key no longer carries it.
+- Combining marks are shown on a dotted circle `◌` in the tables above.
+
+> **Татарча искәрмә:** ث төймәсендә U+0619 ике дәрәҗәдә кабатлана, берсен алырга мөмкин.
+
+## Changelog
+
+- **3.6**: Tatar letters and harakat on Shift; symbols on AltGr; period also on Shift + د; Arabic comma on Shift + م.
+- **3.5**: fixed syntax (`U+XXXX` to `UXXXX`); ligatures and hairspace kept.
 
 ## License
 
