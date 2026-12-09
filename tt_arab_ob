@@ -1,0 +1,52 @@
+// Simplified Tatar (Arabic) layout for OpenBSD X11
+// Based on standard Arabic with added Tatar letters (ڭ چ پ گ ۋ ە)
+// No harakat. Punctuation is kept.
+
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    name[Group1] = "Tatar (Arabic) Simplified";
+
+    key.type[Group1] = "FOUR_LEVEL";
+
+    // ---------------- Row 1 ----------------
+    key <AD01> { [ U0636, U064E, U0603, U0604 ] }; // ض  fatha  ؃  ؄
+    key <AD02> { [ U0635, U064B, U0605, U0606 ] }; // ص  fathatan  ؅  ؆
+    key <AD03> { [ U062B, U064F, U0607, U0608 ] }; // ث  damma  ؇  ؈
+    key <AD04> { [ U0642, U064C, U066B, U066C ] }; // ق  dammatan  ٫  ٬
+    key <AD05> { [ U0641, percent, VoidSymbol, VoidSymbol ] }; // ف  %
+    key <AD06> { [ U063A, U0601, U060D, U060F ] }; // غ  ؁  ؍  ؏
+    key <AD07> { [ U0639, U0625, VoidSymbol, VoidSymbol ] }; // ع  إ
+    key <AD08> { [ U0647, U06AD, asterisk, VoidSymbol ] }; // ه  ڭ  *
+    key <AD09> { [ U062E, U0623, VoidSymbol, VoidSymbol ] }; // خ  أ
+    key <AD10> { [ U062D, U061B, U061E, VoidSymbol ] }; // ح  ؛  ؞
+    key <AD11> { [ U062C, U0686, less, VoidSymbol ] }; // ج  چ  <
+
+    // ---------------- Row 2 ----------------
+    key <AC01> { [ U0634, U0650, VoidSymbol, VoidSymbol ] }; // ش  kasra
+    key <AC02> { [ U0633, U064D, VoidSymbol, VoidSymbol ] }; // س  kasratan
+    key <AC03> { [ U064A, VoidSymbol, bracketright, VoidSymbol ] }; // ي  ]
+    key <AC04> { [ U0628, U067E, bracketleft, VoidSymbol ] }; // ب  پ  [
+    key <AC05> { [ U0644, U064E, VoidSymbol, VoidSymbol ] }; // ل  fatha
+    key <AC06> { [ U0627, U0623, U0622, U0656 ] }; // ا  أ  آ  ٖ
+    key <AC07> { [ U062A, U0670, U0640, VoidSymbol ] }; // ت  ٰ  ـ
+    key <AC08> { [ U0646, U200C, U061C, VoidSymbol ] }; // ن  ZWNJ  ALM
+    key <AC09> { [ U0645, slash, VoidSymbol, VoidSymbol ] }; // م  /
+    key <AC10> { [ U0643, U06AF, semicolon, colon ] }; // ك  گ  ;  :
+    key <AC11> { [ U0637, U06DF, U0653, quotedbl ] }; // ط  ۟  ٓ  "
+
+    // ---------------- Row 3 ----------------
+    key <AB01> { [ U0630, U0651, grave, asciitilde ] }; // ذ  shadda  `  ~
+    key <AB02> { [ U0621, U0652, VoidSymbol, VoidSymbol ] }; // ء  sukun
+    key <AB03> { [ U0624, U06CB, braceleft, VoidSymbol ] }; // ؤ  ۋ  {
+    key <AB04> { [ U0631, VoidSymbol, braceright, VoidSymbol ] }; // ر  }
+    key <AB05> { [ U0649, U0626, U060A, VoidSymbol ] }; // ى  ئ  ؊
+    key <AB06> { [ U0629, U06D5, apostrophe, VoidSymbol ] }; // ة  ە  '
+    key <AB07> { [ U0648, U06E5, comma, VoidSymbol ] }; // و  ۥ  ,
+    key <AB08> { [ U0632, U0698, period, VoidSymbol ] }; // ز  ژ  .
+    key <AB09> { [ U0638, U061F, VoidSymbol, VoidSymbol ] }; // ظ  ؟
+    key <AB10> { [ U062F, period, greater, VoidSymbol ] }; // د  .  >
+
+    key <BKSL> { [ backslash, bar, VoidSymbol, VoidSymbol ] }; // \  |
+
+    include "level3(ralt_switch)"
+};
