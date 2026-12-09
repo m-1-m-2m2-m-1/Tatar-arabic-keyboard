@@ -1,5 +1,5 @@
 // Tatar (Arabic script) keyboard layout for XKB (GNU/Linux)
-// Version: 3.2
+// Version: 3.4
 // Derived from the HeliBoard XML layout "Tatar-arabic (تاتار عرب يازوئ)"
 //
 // Levels:
@@ -8,11 +8,11 @@
 //   Level 3  (AltGr)     : Shift-level content after swap
 //   Level 4  (AltGr+Shift) : punctuation
 //
-// v3.2: L2 and L3 swapped in rows 1-3.
+// v3.4: removed duplicate U+0640 on <AE10>, U+064E on <AC05>, U+0623 on <AD09>.
 
 default partial alphanumeric_keys
 xkb_symbols "basic" {
-    name[Group1] = "Tatar (Arabic) v3.2";
+    name[Group1] = "Tatar (Arabic) v3.4";
 
     key.type[Group1] = "FOUR_LEVEL";
 
@@ -28,9 +28,9 @@ xkb_symbols "basic" {
     key <AE07> { [ U06F7, ampersand,   7, U+060E  ] }; // ۷  &   7  ؎
     key <AE08> { [ U06F8, U066D,       8, U+274A  ] }; // ۸  ٭   8  ❊
     key <AE09> { [ U06F9, parenleft,   9, U+274B  ] }; // ۹  (   9  ❋
-    key <AE10> { [ U06F0, parenright,  0, U+0640  ] }; // ۰  )   0  ـ
-    key <AE11> { [ minus, underscore, minus, VoidSymbol ] };
-    key <AE12> { [ equal, plus, equal, VoidSymbol ] };
+    key <AE10> { [ U06F0, parenright,  0, VoidSymbol ] }; // ۰  )   0
+    key <AE11> { [ minus, underscore, VoidSymbol, VoidSymbol ] }; // -  _
+    key <AE12> { [ equal, plus, VoidSymbol, VoidSymbol ] };       // =  +
 
     // ---------------- Row 1 ----------------
     key <AD01> { [ U0636, VoidSymbol, U064E, VoidSymbol ] }; // ض     َ
@@ -41,7 +41,7 @@ xkb_symbols "basic" {
     key <AD06> { [ U063A, U060D, U0601, U060F ] }; // غ  ؍  ؁  ؏
     key <AD07> { [ U0639, U0605, U0625, U0606 ] }; // ع  ؅  إ  ؆
     key <AD08> { [ U0647, asterisk, U06AD, VoidSymbol ] }; // ه  *  ڭ
-    key <AD09> { [ U062E, VoidSymbol, U0623, VoidSymbol ] }; // خ     أ
+    key <AD09> { [ U062E, VoidSymbol, VoidSymbol, VoidSymbol ] }; // خ
     key <AD10> { [ U062D, VoidSymbol, U061B, VoidSymbol ] }; // ح     ؛
     key <AD11> { [ U062C, less, U0686, VoidSymbol ] }; // ج  <  چ
 
@@ -50,7 +50,7 @@ xkb_symbols "basic" {
     key <AC02> { [ U0633, U064D ] };                   // س  ٍ
     key <AC03> { [ U064A, bracketright, VoidSymbol, VoidSymbol ] }; // ي  ]
     key <AC04> { [ U0628, bracketleft, U067E, VoidSymbol ] };       // ب  [  پ
-    key <AC05> { [ U0644, U0607, U064E, U0608 ] };     // ل  ؇  َ  ؈
+    key <AC05> { [ U0644, U0607, VoidSymbol, U0608 ] }; // ل  ؇  ؈
     key <AC06> { [ U0627, U0622, U0623, U0656 ] };     // ا  آ  أ  ٖ
     key <AC07> { [ U062A, U0640, U0670, U0609 ] };     // ت  ـ  ٰ  ؉
     key <AC08> { [ U0646, U061C, U200C, U060C ] };     // ن  ALM  ZWNJ  ،
@@ -59,7 +59,7 @@ xkb_symbols "basic" {
     key <AC11> { [ U0637, U0653, U06DF, quotedbl ] };  // ط  ٓ  ۟  "
 
     // ---------------- Row 3 ----------------
-    key <AB01> { [ U0630, grave, U0651, asciitilde ] };         // ذ  `  ّ  ~
+    key <AB01> { [ U0630, VoidSymbol, U0651, VoidSymbol ] };    // ذ     ّ
     key <AB02> { [ U0621, VoidSymbol, U0652, VoidSymbol ] };    // ء     ْ
     key <AB03> { [ U0624, braceleft, U06CB, VoidSymbol ] };     // ؤ  {  ۋ
     key <AB04> { [ U0631, braceright, VoidSymbol, VoidSymbol ] }; // ر  }
@@ -71,7 +71,7 @@ xkb_symbols "basic" {
     key <AB10> { [ U062F, greater, backslash, bar ] };          // د  >  \  |
 
     // ---------------- Extra key ----------------
-    key <BKSL> { [ backslash, bar, backslash, bar ] };          // \  |  \  |
+    key <BKSL> { [ backslash, bar, VoidSymbol, VoidSymbol ] };  // \  |
 
     include "level3(ralt_switch)"
 };
