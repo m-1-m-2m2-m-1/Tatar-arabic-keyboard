@@ -19,15 +19,15 @@ xkb_symbols "basic" {
     // ---------------- Row 0 (number row) ----------------
     key <TLDE> { [ hairspace, asciitilde, grave, VoidSymbol ] }; // U+200A  ~  `  —
 
-    key <AE01> { [ U06F1, exclam,      1, U+FDFA  ] }; // ۱  !   1  ﷺ
-    key <AE02> { [ U06F2, at,          2, U+0600  ] }; // ۲  @   2  ؀
-    key <AE03> { [ U06F3, numbersign,  3, U+FDFB  ] }; // ۳  #   3  ﷻ
-    key <AE04> { [ U06F4, dollar,      4, U+060B  ] }; // ۴  $   4  ؋
-    key <AE05> { [ U06F5, U+066A,      5, U+FDFD  ] }; // ۵  ٪   5  ﷽
-    key <AE06> { [ U06F6, asciicircum, 6, U+0602  ] }; // ۶  ^   6  ؂
-    key <AE07> { [ U06F7, ampersand,   7, U+060E  ] }; // ۷  &   7  ؎
-    key <AE08> { [ U06F8, U066D,       8, U+274A  ] }; // ۸  ٭   8  ❊
-    key <AE09> { [ U06F9, parenleft,   9, U+274B  ] }; // ۹  (   9  ❋
+    key <AE01> { [ U06F1, exclam,      1, UFDFA  ] }; // ۱  !   1  ﷺ
+    key <AE02> { [ U06F2, at,          2, U0600  ] }; // ۲  @   2  ؀
+    key <AE03> { [ U06F3, numbersign,  3, UFDFB  ] }; // ۳  #   3  ﷻ
+    key <AE04> { [ U06F4, dollar,      4, U060B  ] }; // ۴  $   4  ؋
+    key <AE05> { [ U06F5, U+066A,      5, UFDFD  ] }; // ۵  ٪   5  ﷽
+    key <AE06> { [ U06F6, asciicircum, 6, U0602  ] }; // ۶  ^   6  ؂
+    key <AE07> { [ U06F7, ampersand,   7, U060E  ] }; // ۷  &   7  ؎
+    key <AE08> { [ U06F8, U066D,       8, U274A  ] }; // ۸  ٭   8  ❊
+    key <AE09> { [ U06F9, parenleft,   9, U274B  ] }; // ۹  (   9  ❋
     key <AE10> { [ U06F0, parenright,  0, VoidSymbol ] }; // ۰  )   0
     key <AE11> { [ minus, underscore, VoidSymbol, VoidSymbol ] }; // -  _
     key <AE12> { [ equal, plus, VoidSymbol, VoidSymbol ] };       // =  +
