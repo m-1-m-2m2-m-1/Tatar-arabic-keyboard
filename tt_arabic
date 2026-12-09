@@ -47,7 +47,7 @@ xkb_symbols "basic" {
     key <AD06> { [ U063A, U060D, U0601, U060F ] };             // غ  ؍  ؁  ؏
     key <AD07> { [ U0639, U0605, U0625, U0606 ] };             // ع  ؅  إ  ؆
     key <AD08> { [ U0647, asterisk, U06AD, VoidSymbol ] };     // ه  *  ڭ
-    key <AD09> { [ U062E, VoidSymbol, U0623, VoidSymbol ] };   // خ     أ
+    key <AD09> { [ U062E, VoidSymbol, VoidSymbol, VoidSymbol ] };   // خ     أ
     key <AD10> { [ U062D, VoidSymbol, U061B, VoidSymbol ] };   // ح     ؛
     key <AD11> { [ U062C, less, U0686, VoidSymbol ] };         // ج  <  چ
 
@@ -65,8 +65,8 @@ xkb_symbols "basic" {
     key <AC11> { [ U0637, U0653, U06DF, quotedbl ] };          // ط  ٓ  ۟  "
 
     // ---------------- Row 3 ----------------
-    key <AB01> { [ U0630, VoidSymbol, U0651, VoidSymbol ] };   // ذ     shadda
-    key <AB02> { [ U0621, VoidSymbol, U06DF, VoidSymbol ] };   // ء     round sukun
+    key <AB01> { [ U0630, U0651, VoidSymbol, VoidSymbol ] };   // ذ     shadda
+    key <AB02> { [ U0621, U+0652, VoidSymbol, VoidSymbol ] };   // ء     sukun
     key <AB03> { [ U0624, braceleft, U06CB, VoidSymbol ] };    // ؤ  {  ۋ
     key <AB04> { [ U0631, braceright, VoidSymbol, VoidSymbol ] }; // ر  }
     key <AB05> { [ U0649, U060A, U0626, U061E ] };             // ى  ؊  ئ  ؞
