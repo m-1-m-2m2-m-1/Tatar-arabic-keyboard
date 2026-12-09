@@ -50,7 +50,7 @@ xkb_symbols "basic" {
     key <AD06> { [ U063A, U0601, U060D, U060F ] };             // غ  ؁  ؍  ؏
     key <AD07> { [ U0639, U0625, U0605, U0606 ] };             // ع  إ  ؅  ؆
     key <AD08> { [ U0647, U06AD, asterisk, VoidSymbol ] };     // ه  ڭ  *
-    key <AD09> { [ U062E, VoidSymbol, VoidSymbol, VoidSymbol ] }; // خ
+    key <AD09> { [ U062E, U06DF, VoidSymbol, VoidSymbol ] }; // خ, round sukun
     key <AD10> { [ U062D, U061B, VoidSymbol, VoidSymbol ] };   // ح  ؛
     key <AD11> { [ U062C, U0686, less, VoidSymbol ] };         // ج  چ  <
 
