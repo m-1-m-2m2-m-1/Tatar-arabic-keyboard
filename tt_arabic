@@ -71,7 +71,7 @@ xkb_symbols "basic" {
     key <AB10> { [ U062F, backslash, greater, bar ] };          // د  \  >  |
 
     // ---------------- Extra key ----------------
-    key <BKSL> { [ backslash, bar, backslash, bar ] };          // \  |  \  |
+    key <BKSL> { [ backslash, bar ] };          // \  |  \  |
 
     include "level3(ralt_switch)"
 };
