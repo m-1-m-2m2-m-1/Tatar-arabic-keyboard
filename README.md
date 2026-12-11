@@ -1,10 +1,26 @@
-# Tatar Keyboard Layout, Arabic Script (XKB)
+# Tatar Keyboard Layouts for Arabic Script
 
-> **Татарча искәрмә:** бу — татар теленең гарәп язуы өчен GNU/Linux (XKB) клавиатура разметкасы. Төп хәрефләр гадәти гарәп разметкасындагы (Arabic 101) урыннарда тора.
+> **Татарча искәрмә:** бу проект — татар теленең гарәп язуы өчен клавиатура разметкалары җыелмасы. Бер үк хәрефләр төрле системада бер үк урында тора, шуңа күрә бер системада өйрәнгәч, икенчесендә дә җиңел.
 
-An XKB layout (`tt_arab`, version 3.6) for typing Tatar in Arabic script on GNU/Linux. It follows the standard Arabic layout (Arabic 101), so the base letters sit where an Arabic typist expects them.
+Keyboard layouts for typing Tatar in Arabic script. They all start from the standard Arabic layout (Arabic 101), so the base letters are where an Arabic typist expects them. On top of that you get the Tatar letters, Persian letters, harakat and Arabic punctuation, reachable with Shift, AltGr/Option or swipes.
 
-## Features
+> **Татарча искәрмә:** гарәп разметкасын белсәгез, өстәмә өйрәнәсе юк: нигезе шул ук, татар хәрефләре Shift белән чыга.
+
+## Supported systems
+
+| System | Layout file | How it is installed | Docs |
+|---|---|---|---|
+| Android | `tatar_arabic.xml` | paste into the keyboard app | [INSTALL](INSTALL.md#android) |
+| GNU/Linux, X11 | `tt_arab` | `install.sh --x11` | [INSTALL](INSTALL.md#gnulinux-x11) |
+| GNU/Linux, Wayland | `tt_arab` | `install.sh --wayland` | [INSTALL](INSTALL.md#gnulinux-wayland) |
+| OpenBSD (X11) | `platforms/tt_arab_ob` | copy and `setxkbmap` | [INSTALL](INSTALL.md#openbsd-x11) |
+| macOS | `platforms/TatarArabic.keylayout` | copy to `Keyboard Layouts` | [INSTALL](INSTALL.md#macos) |
+| FreeDOS | no layout file | see the recommendation | [INSTALL](INSTALL.md#freedos) |
+| Windows (XP and later) | not ready | planned | [README_Win.md](README_Win.md) |
+
+> **Татарча искәрмә:** Windows өчен әлегә әзер файл юк, `README_Win.md` — киләчәктә тулыландырыр өчен урын.
+
+## What you get
 
 - Persian digits `۰۱۲۳۴۵۶۷۸۹` on the number row.
 - Tatar letters `ڭ` `ۋ` `ە` and small waw `ۥ`.
@@ -12,110 +28,43 @@ An XKB layout (`tt_arab`, version 3.6) for typing Tatar in Arabic script on GNU/
 - Harakat, madda, dagger alef and subscript alef.
 - Arabic punctuation `، ؛ ؟` and the Arabic percent sign `٪`.
 - ZWNJ on its own key.
-- Ligatures `ﷺ ﷻ ﷽` on the number row (AltGr+Shift) and an invisible hairspace on the `` ` `` key.
 
-> **Татарча искәрмә:** татар хәрефләре (`ڭ ۋ ە ۥ`), фарсы хәрефләре (`پ چ گ ژ`), хәрәкәләр, мәдд, өстәге һәм астагы алиф бар. ZWNJ аерым төймәдә.
+The layouts are close but not identical. Android and Linux carry the most; macOS and OpenBSD are a bit leaner. The table below shows the differences.
 
-## Levels
+| Feature | Android | Linux (`tt_arab`) | OpenBSD | macOS |
+|---|---|---|---|---|
+| Persian digits | yes | yes | yes | yes |
+| Tatar and Persian letters | yes | yes | yes | yes |
+| Harakat | yes | yes | yes | yes |
+| Ligatures `ﷺ ﷻ ﷽` | no | yes | no | yes |
+| Arabic comma `،` | yes | yes | yes | yes |
+| Comma-shaped damma | yes | yes | no | yes (plus a small damma) |
+| Special keys, Command, Control | n/a | n/a | n/a | added |
 
-| Level | How to type | Content |
-|---|---|---|
-| 1 | key | base letter (Persian digits on the number row) |
-| 2 | Shift | Tatar and Persian letters, harakat, Arabic signs (on the number row: symbols `! @ # $ %`) |
-| 3 | AltGr | symbols, brackets, Latin digits, `,` `.` |
-| 4 | AltGr + Shift | extra punctuation, ligatures on the number row |
+> **Татарча искәрмә:** лигатуралар (`ﷺ ﷻ ﷽`) тик Linux һәм macOS та бар. Дамма формасы системага карап аерыла.
 
-> **Татарча искәрмә:** Shift — татар/фарсы хәрефләре һәм хәрәкәләр; AltGr — символлар һәм латин саннары. Сан рәтендә Shift гарәп разметкасындагыча символлар бирә.
+## More documents
 
-## Tatar and Persian letters (Shift)
+- [INSTALL.md](INSTALL.md): step-by-step installation per system.
+- [MANUAL.md](MANUAL.md): how to type; tables of keys.
+- [Letters.md](Letters.md), [Harakat.md](Harakat.md), [Symbols.md](Symbols.md): reference tables for the Linux layout.
+- [README_Win.md](README_Win.md): Windows (placeholder).
 
-| Letter | Key |
+## Files
+
+| File | Purpose |
 |---|---|
-| ڭ | Shift + ه |
-| ۋ | Shift + ؤ |
-| ە | Shift + ة |
-| ۥ | Shift + و |
-| پ | Shift + ب |
-| چ | Shift + ج |
-| گ | Shift + ك |
-| ژ | Shift + ز |
-| أ | Shift + ا |
-| إ | Shift + ع |
-| ئ | Shift + ى |
+| `tatar_arabic.xml` | Android layout (Unexpected Keyboard format) |
+| `tt_arab` | XKB layout for GNU/Linux |
+| `install.sh` | installer for X11 and Wayland |
+| `platforms/tt_arab_ob` | XKB layout for OpenBSD |
+| `platforms/TatarArabic.keylayout` | macOS layout |
 
-> **Татарча искәрмә:** барлык өстәмә хәрефләр Shift белән җыела, нигез хәрефнең үзе янындагы төймәдә.
+## Status and limits
 
-## Diacritics
+Nothing here was tested on real hardware by the author of these documents. The XKB files were compiled with `xkbcomp` on Linux, and the XML files were checked for validity. Please report what works and what does not.
 
-| Mark | Key |
-|---|---|
-| ◌َ fatha | Shift + ض |
-| ◌ً fathatan | Shift + ص |
-| ◌ؙ small damma (U+0619) | Shift + ث, also AltGr + Shift + ث |
-| ◌ٗ inverted damma (U+0657) | AltGr + ث |
-| ◌ٌ dammatan | Shift + ق |
-| ◌ِ kasra | Shift + ش |
-| ◌ٍ kasratan | Shift + س |
-| ◌ّ shadda | Shift + ذ |
-| ◌ْ sukun (U+0652) | Shift + ء |
-| ◌۟ round sukun (U+06DF) | Shift + خ |
-| ◌ٓ madda | Shift + ط |
-| ◌ٰ dagger alef | Shift + ت |
-| ◌ٖ subscript alef | AltGr + Shift + ا |
-
-> **Татарча искәрмә:** ث төймәсендә кечкенә дамма (U+0619, Shift) һәм әйләндерелгән дамма (U+0657, AltGr) бар. Гади сукун (U+0652) ء төймәсендә, түгәрәк сукун (U+06DF) خ төймәсендә.
-
-## Punctuation
-
-| Sign | Key |
-|---|---|
-| `.` | AltGr + ز, Shift + د |
-| `,` | AltGr + و |
-| `،` | Shift + م |
-| `؛` | Shift + ح |
-| `؟` | Shift + ظ |
-| `/` | AltGr + م |
-| `ـ` (tatweel) | AltGr + ت |
-| ZWNJ | Shift + ن |
-
-> **Татарча искәрмә:** нокта ике төймәдә (AltGr+ز һәм Shift+د), гарәп өтере — Shift+م.
-
-## Installation (X11)
-
-```bash
-mkdir -p ~/.config/xkb/symbols
-cp tt_arab ~/.config/xkb/symbols/
-setxkbmap -I$HOME/.config/xkb -layout tt_arab -print | xkbcomp -I$HOME/.config/xkb - $DISPLAY
-```
-
-To check the layout without applying it:
-
-```bash
-setxkbmap -I$HOME/.config/xkb -layout tt_arab -print
-```
-
-To switch between layouts, add a second one, for example:
-
-```bash
-setxkbmap -layout "us,tt_arab" -option grp:alt_shift_toggle
-```
-
-On Wayland (GNOME, KDE) the layout must also be registered in `evdev.xml` or in your desktop's input settings.
-
-> **Татарча искәрмә:** Wayland өчен (GNOME, KDE) разметканы `evdev.xml` яки өстәл көйләүләрендә өстәмә теркәргә кирәк.
-
-## Known notes
-
-- Small damma `U+0619` is on two levels of `ث` (Shift and AltGr+Shift). One of them is probably a duplicate.
-- `أ` is on Shift + ا only; the `خ` key no longer carries it.
-- Combining marks are shown on a dotted circle `◌` in the tables above.
-
-> **Татарча искәрмә:** ث төймәсендә U+0619 ике дәрәҗәдә кабатлана, берсен алырга мөмкин.
-
-## Changelog
-
-- **3.6**: Tatar letters and harakat on Shift; symbols on AltGr; period also on Shift + د; Arabic comma on Shift + م.
-- **3.5**: fixed syntax (`U+XXXX` to `UXXXX`); ligatures and hairspace kept.
+> **Татарча искәрмә:** барлык файллар компиляция дәрәҗәсендә генә тикшерелде; чын җайланмаларда сынау кирәк.
 
 ## License
 
