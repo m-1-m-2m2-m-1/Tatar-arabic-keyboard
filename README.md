@@ -1,10 +1,10 @@
 # Tatar Keyboard Layouts for Arabic Script
 
-> **Татарча искәрмә:** бу проект — татар теленең гарәп язуы өчен клавиатура разметкалары җыелмасы. Бер үк хәрефләр төрле системада бер үк урында тора, шуңа күрә бер системада өйрәнгәч, икенчесендә дә җиңел.
+> **Татарча искәрмә:** бу проект — татар теленең гарәп язуы өчен төймәсар урынлашуның җыелмасы. Бер үк хәрефләр төрле системада бер үк урында тора, шуңа күрә бер системада өйрәнгәч, икенчесендә дә җиңел.
 
 Keyboard layouts for typing Tatar in Arabic script. They all start from the standard Arabic layout (Arabic 101), so the base letters are where an Arabic typist expects them. On top of that you get the Tatar letters, Persian letters, harakat and Arabic punctuation, reachable with Shift, AltGr/Option or swipes.
 
-> **Татарча искәрмә:** гарәп разметкасын белсәгез, өстәмә өйрәнәсе юк: нигезе шул ук, татар хәрефләре Shift белән чыга.
+> **Татарча искәрмә:** гарәп урынлашуын белсәгез, өстәмә өйрәнәсе юк: нигезе шул ук, татар хәрефләре Shift белән чыга.
 
 ## Supported systems
 
@@ -64,7 +64,7 @@ The layouts are close but not identical. Android and Linux carry the most; macOS
 
 Nothing here was tested on real hardware by the author of these documents. The XKB files were compiled with `xkbcomp` on Linux, and the XML files were checked for validity. Please report what works and what does not.
 
-> **Татарча искәрмә:** барлык файллар компиляция дәрәҗәсендә генә тикшерелде; чын җайланмаларда сынау кирәк.
+> **Татарча искәрмә:** барлык файллар компиляция дәрәҗәсендә тикшерелде; Андроид вә GNU/Linux системаларында тикшерелде. Башка ОС да сынау кирәк.
 
 ## License
 
